@@ -8,6 +8,7 @@ function WeatherPanel(){
     const [search, setSearch] = useState('');
     
     const getWeather = (city) => {
+        //this will be later changed with render link when hosted on vercel or netlify
         fetch(`http://localhost:8000/api/weather?city=${city}`)
             .then(res => res.json())
             .then(data => {

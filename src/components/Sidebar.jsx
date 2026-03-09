@@ -25,9 +25,9 @@ const Sidebar = ({ notes, activeNoteId, onNoteSelect, onNewNote, onDeleteNote })
             <div className="flex-1 overflow-y-auto pr-2 space-y-3 pb-4">
                 {notes.map(note => (
                     <div
-                        key={note.id}
-                        onClick={() => onNoteSelect(note.id)}
-                        className={`glass-card p-4 transition-all flex items-center justify-between gap-2 group ${activeNoteId === note.id ? 'glass-active border-blue-400/40 bg-white/10' : ''
+                        key={note._id}
+                        onClick={() => onNoteSelect(note._id)}
+                        className={`glass-card p-4 transition-all flex items-center justify-between gap-2 group ${activeNoteId === note._id ? 'glass-active border-blue-400/40 bg-white/10' : ''
                             }`}
                     >
                         <h3 className="font-medium text-white/90 truncate group-hover:text-blue-200 transition-colors flex-1">
@@ -36,7 +36,7 @@ const Sidebar = ({ notes, activeNoteId, onNoteSelect, onNewNote, onDeleteNote })
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
-                                onDeleteNote(note.id);
+                                onDeleteNote(note._id);
                             }}
                             className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-red-500/20 text-white/50 hover:text-red-400 rounded-lg transition-all"
                             title="Delete note"

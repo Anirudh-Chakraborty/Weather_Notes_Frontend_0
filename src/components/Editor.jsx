@@ -23,11 +23,26 @@ const Editor = ({ note, onUpdateNote }) => {
     const handleTitleChange = (e) => {
         setTitle(e.target.value);
         onUpdateNote({ ...note, title: e.target.value });
+
+        if (!note?._id) return;
+            onUpdateNote({
+        ...note,
+        title: newTitle,
+        content
+    });
     };
 
     const handleContentChange = (e) => {
+
         setContent(e.target.value);
         onUpdateNote({ ...note, content: e.target.value });
+
+        if (!note?._id) return;
+            onUpdateNote({
+        ...note,
+        title,
+        content: newContent
+    });
     };
 
     if (!note) {
